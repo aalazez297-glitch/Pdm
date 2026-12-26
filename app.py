@@ -22,7 +22,7 @@ except FileNotFoundError:
     st.error("Training data files are missing.")
     st.stop()
 
-file = st.file_uploader("Upload sensor data (C-MAPSS format, .txt)", type="txt")
+file = st.file_uploader("Upload sensor data (C-MAPSS format, .txt)", type="txt") or "test_FD001.txt"
 if file is None:
     st.stop()
 try:
