@@ -47,4 +47,5 @@ else:
 st.caption(f"Model: {bundle['name']}")
 
 sensor = st.selectbox("Sensor trend", [f for f in bundle["features"] if f.startswith("s") and f[1].isdigit()])
-st.line_chart(data.set_index("cycle")[sensor])
+import altair as alt
+st.altair_chart(alt.Chart(data).mark_line().encode(x="cycle", y=alt.Y(sensor).scale(zero=False)))
